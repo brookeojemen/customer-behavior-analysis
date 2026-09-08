@@ -219,6 +219,7 @@ This visualization shows how the four customer segments differ based on purchase
 
 This visualization highlights differences between customer segments based on customer value and purchasing activity. It helps identify valuable active customers as well as customers who may require re-engagement.
 
+## SQL
 
 ## Tableau
 
