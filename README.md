@@ -32,6 +32,7 @@ It answers questions like:
   - [Final K-Means Model](#final-k-means-model)
   - [Cluster Summary](#cluster-summary)
   - [Cluster Visualizations](#cluster-visualizations)
+- [SQL](#sql)
 - [Tableau](#tableau)
 - [Key Findings](#key-findings)
 - [Conclusion](#conclusion)
@@ -51,6 +52,8 @@ It answers questions like:
 - Pandas 
 - Matplotlib
 - scikit-learn
+- SQL (SQLite)
+- Tableau
 
 ## Data Cleaning
 
@@ -220,6 +223,34 @@ This visualization shows how the four customer segments differ based on purchase
 This visualization highlights differences between customer segments based on customer value and purchasing activity. It helps identify valuable active customers as well as customers who may require re-engagement.
 
 ## SQL
+
+I recreated the data cleaning and analysis in SQL (SQLite) to answer the same business questions directly from the transaction data.
+
+**Data cleaning ([`data_cleaning.sql`](data_cleaning.sql))**
+- Created a clean table and converted quantity, unit price, and customer ID to numeric types.
+- Removed rows with missing customer IDs, and rows with zero or negative quantities or prices.
+- Removed non-product stock codes (POST, DOT, D, and M).
+- Converted invoice dates to a standard `YYYY-MM-DD` format so revenue could be grouped by month and day of the week.
+
+**Analysis ([`analysis.sql`](analysis.sql))**
+- Counted total orders, customers, and products.
+- Ranked customers by total spending, number of orders, and average order value.
+- Ranked products by number of orders, quantity sold, and revenue.
+- Found the month with the highest revenue and compared revenue by day of the week.
+
+The queries use `GROUP BY`, `COUNT(DISTINCT ...)`, `SUM`, `CASE`, and SQLite string and date functions.
+
+For example, this query finds the ten customers who spent the most:
+
+```sql
+SELECT
+    CustomerID,
+    SUM(Quantity * UnitPrice) AS TotalSpent
+FROM customer_data_clean
+GROUP BY CustomerID
+ORDER BY TotalSpent DESC
+LIMIT 10;
+```
 
 ## Tableau
 
